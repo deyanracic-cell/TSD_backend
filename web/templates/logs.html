@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <style>
+        .pagination {
+            margin: 0 auto;
+        }
+        .pagination a{
+            display: inline-block;
+            font-size: 20px;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .all-pages {
+            display: inline-block;
+        }
+        .all-pages a{
+            font-size: 16px;
+            padding: 5px;
+        }
+        .select_page {
+            border: solid 2px royalblue;
+            border-radius: 6px;
+        }
+
+        .num {
+            padding-left: 8px;
+            padding-right: 8px;
+            background: #ccc;
+        }
+        .warning {
+            background-color: gold;
+        }
+        .error {
+            background-color: red;
+            color: ghostwhite;
+        }
+        .line, .num {
+            font-size: 12px;
+            font-family: Consolas;
+        }
+
+
+    </style>
+
+    <div class="container">
+
+        <ul>
+           <li>
+               <a href="/api/logs/">hms api error log</a>
+           </li>
+            <li>
+                <a href="/api/logs/nginx-access">nginx access log</a>
+            </li>
+            <li>
+                <a href="/api/logs/nginx-error">nginx error log</a>
+            </li>
+        </ul>
+
+        <a href="?download=1"><button style="font-size: 16px; padding: 7px; margin: 30px">Скачать файл</button></a>
+
+        {% if count_pages > 1 %}
+        <div class="row" style="clear: both">
+            <div class="pagination">
+                {% if prev_page  %}
+                    <a href="?page={{ prev_page }}">← Назад</a>
+                {% endif %}
+
+                <div class="all-pages">
+                    {% for i in iter_count_pages %}
+                        <a class="{% if i < next_page  and i > prev_page %}select_page{% endif %}" href="?page={{ i }}">{{ i }}</a>
+                    {% endfor %}
+                </div>
+                {% if next_page <= count_pages %}
+                    <a href="?page={{ next_page }}">Следующая страница →</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        <div class="row">
+            {% for color, num, line in logs %}
+                <div>
+                    <span class="num {{ color }}">{{ num }}</span>
+                    <span class="line">{{ line }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if count_pages > 1 %}
+        <div class="row">
+            <div class="pagination">
+                {% if prev_page  %}
+                    <a href="?page={{ prev_page }}">← Назад</a>
+                {% endif %}
+
+                <div class="all-pages">
+                    {% for i in iter_count_pages %}
+                        <a class="{% if i < next_page  and i > prev_page %}select_page{% endif %}" href="?page={{ i }}">{{ i }}</a>
+                    {% endfor %}
+                </div>
+                {% if next_page <= count_pages %}
+                    <a href="?page={{ next_page }}">Следующая страница →</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+{% endblock %}

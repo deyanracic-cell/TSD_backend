@@ -1,0 +1,70 @@
+<html>
+<head>
+    {% block content %}
+  <meta charset="UTF-8">
+  <title>Таблица прокси-карт сотрудников</title>
+     <style type="text/css">
+       TABLE {
+           text-align: center;
+           width: 95vw;
+           border-collapse: collapse;
+       }
+       TD{
+           padding: 2px;
+           border: 1px solid black;
+           font-size: 14px;
+       }
+       TH {
+           padding: 5px;
+           border: 1px solid black;
+           font-size: 20px;
+           font-weight: 800;
+       }
+
+        DIV {
+            text-align: center
+        }
+
+       .blog {
+        text-align: right;
+        margin-right: 44%;
+        }
+
+  </style>
+</head>
+<body>
+<table>
+        <tr>
+            <th>
+                Фамилия
+            </th>
+            <th>
+                Имя
+            </th>
+            <th>
+                Отчество
+            </th>
+            <th>
+                Номер карты
+            </th>
+        </tr>
+    {% for item in form %}
+            <tr>
+                <td>
+                    {{ item.SecondName }}
+                </td>
+                <td>
+                    {{ item.FirstName }}
+                </td>
+                <td>
+                    {{ item.ThirdName }}
+                </td>
+                <td>
+                    {{ item.Card16 }}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% endblock %}

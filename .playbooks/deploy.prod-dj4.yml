@@ -1,0 +1,127 @@
+---
+- name: "Поиск уникальных адресов серверов из группы host"
+  hosts: prod
+  gather_facts: false
+  vars:
+    ansible_hosts: "{{ groups.prod |
+                         map('extract', hostvars, 'ansible_host')|
+                         list }}" # получаем список серверов из hosts
+    ansible_hosts_dict: "{{ dict(groups.prod|zip(ansible_hosts)) }}" # создаем словарь по типу 'название переменной:адрес сервера'
+  tasks:
+    - add_host: # преобразовываем словарь в список
+        groups: prod_unique_hosts # создаем новую группу с уникальными адресами серверов
+        host: "{{ item.1.0.key }}"
+        ansible_host: "{{ item.0 }}"
+      loop: "{{ ansible_hosts_dict|dict2items|groupby('value') }}"
+      run_once: true
+      register: result
+
+
+- name: "Деплоим hms на сервер"
+  hosts: prod
+  gather_facts: false
+  vars:
+    source_dir: "{{playbook_dir}}/../"
+  tasks:
+    - name: Загрузка файлов на сервер через rsync
+      synchronize:
+        mode: push
+        src: "{{ source_dir }}"
+        dest: "{{ app_path_dj4 }}"
+        delete: yes
+        recursive: yes
+        rsync_opts:
+          - "--exclude-from={{ source_dir }}/.gitignore"
+          - "--exclude=.*"
+
+    - name: Создаем virtualenv (python3.8)
+      ansible.builtin.pip:
+        name: pip
+        version: 19.3.1
+        virtualenv: "{{ app_venv_dj4 }}"
+        virtualenv_python: python3.8
+
+    - name: Настройка virtualenv (new)
+      ansible.builtin.pip:
+        requirements: "{{ app_path_dj4 }}/requirements.txt"
+        virtualenv: "{{ app_venv_dj4 }}"
+        virtualenv_python: python3.8
+
+    # Для корректной работы модуля django_manage необходимо разрешить исполнение manage.py
+    - name: Настройка прав на manage.py
+      ansible.builtin.file:
+        path: "{{ app_path_dj4 }}/manage.py"
+        mode: '0755'
+
+    - name: Миграция базы
+      ansible.builtin.django_manage:
+        command: "migrate"
+        app_path: "{{ app_path_dj4 }}"
+        virtual_env: "{{ app_venv_dj4 }}"
+
+    - name: Сборка статики
+      ansible.builtin.django_manage:
+        command: "collectstatic"
+        app_path: "{{ app_path_dj4 }}"
+        virtualenv: "{{ app_venv_dj4 }}"
+
+    - name: Создание суперпользователя django
+      ansible.builtin.django_manage:
+        command: "createsuperuser --noinput --username=hms --email=hms@samberi.com"
+        app_path: "{{ app_path_dj4 }}"
+        virtualenv: "{{ app_venv_dj4 }}"
+      ignore_errors: yes
+      environment:
+        DJANGO_SUPERUSER_PASSWORD: qwe123
+
+    - name: Создание каталогов лога
+      file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - "{{ log_path_dj4 }}"
+
+    - name: Создание конфигов NGINX
+      template:
+        src: 'templates/nginx.conf.j2'
+        dest: '{{ nginx_conf_path }}/nginx-{{ inventory_hostname }}.conf'
+        mode: '0644'
+        owner: dev
+
+    - name: Создание конфига UWSGI
+      template:
+        src: 'templates/uwsgi-dj4.ini.j2'
+        dest: '{{ uwsgi_conf_path }}/{{ app_name_dj4 }}.ini'
+        mode: '0644'
+        owner: dev
+
+    - name: Открытие новых портов
+      become: yes
+      firewalld:
+        port: "{{ app_port }}/tcp"
+        permanent: yes
+        state: enabled
+        immediate: true
+
+- name: "Перезапуск служб"
+  hosts: prod_unique_hosts
+  gather_facts: no
+  tasks:
+    - name: Перезапускаем NGINX
+      become: yes
+      systemd:
+        name: nginx
+        state: restarted
+    
+    - name: Перезапуск Redis
+      become: yes
+      systemd:
+        name: redis
+        enabled: true
+        state: started
+    
+    - name: Перезапускаем UWSGI
+      become: yes
+      systemd:
+        name: uwsgi
+        state: restarted

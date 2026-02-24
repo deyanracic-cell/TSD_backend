@@ -1,0 +1,220 @@
+---
+- name: "Загрузка и обновление приложения"
+  hosts: prod_discounters
+  gather_facts: false
+  vars:
+    source_dir: "{{playbook_dir}}/../"
+    log_files:
+      - "{{ log_path }}/hms-api-{{ inventory_hostname }}.log"
+      - "{{ log_path }}/hms-api-{{ inventory_hostname }}-ware-import.log"
+      - "{{ log_path }}/hms-api-{{ inventory_hostname }}-uwsgi-dj4.celery.log"
+
+  tasks:
+    # Из-за проблем с правами при работе rsync, временно меняем владельца файлов проекта на служебного пользователя.
+    - name: Временно ставим владельцем служебного пользователя dev
+      become: yes
+      ansible.builtin.file:
+        recurse:  true
+        path: "{{ app_path_dj4 }}"
+        owner: dev
+        group: dev
+
+    - name: Загрузка файлов на сервер через rsync
+      synchronize:
+        mode: push
+        src: "{{ source_dir }}"
+        dest: "{{ app_path_dj4 }}"
+        delete: yes
+        recursive: yes
+        rsync_opts:
+          - "--exclude-from={{ source_dir }}/.gitignore"
+          - "--exclude=.*"
+
+    - name: Создаем virtualenv (python3.8)
+      ansible.builtin.pip:
+        name: pip
+        version: 19.3.1
+        virtualenv: "{{ app_venv_dj4 }}"
+        virtualenv_python: python3.8
+
+    - name: Настройка virtualenv (python3.8)
+      ansible.builtin.pip:
+        requirements: "{{ app_path_dj4 }}/requirements.txt"
+        virtualenv: "{{ app_venv_dj4 }}"
+        virtualenv_python: python3.8
+
+    # Для корректной работы модуля django_manage необходимо разрешить исполнение manage.py
+    - name: Настройка прав на manage.py
+      become: yes
+      ansible.builtin.file:
+        path: "{{ app_path_dj4 }}/manage.py"
+        mode: '0755'
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+
+    - name: Убедиться, что все .log файлы существуют и имеют правильные права
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: touch
+        mode: '0664'
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+      loop: "{{ log_files }}"
+      become: yes
+
+    - name: Миграция базы
+      ansible.builtin.django_manage:
+        command: "migrate"
+        app_path: "{{ app_path_dj4 }}"
+        virtual_env: "{{ app_venv_dj4 }}"
+      environment:
+        HMS_CONF: "{{ app_conf }}"
+
+    - name: Убедиться, что все .log файлы существуют и имеют правильные права
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: touch
+        mode: '0664'
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+      loop: "{{ log_files }}"
+      become: yes
+
+    - name: Сборка статики
+      ansible.builtin.django_manage:
+        command: "collectstatic"
+        app_path: "{{ app_path_dj4 }}"
+        virtualenv: "{{ app_venv_dj4 }}"
+
+    - name: Настройка владельца файлов проекта
+      become: yes
+      ansible.builtin.file:
+        recurse:  true
+        path: "{{ app_path_dj4 }}"
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+
+    - name: Создание суперпользователя django
+      ansible.builtin.django_manage:
+        command: "createsuperuser --noinput --username=hms --email=hms@samberi.com"
+        app_path: "{{ app_path_dj4 }}"
+        virtualenv: "{{ app_venv_dj4 }}"
+      ignore_errors: yes
+      environment:
+        DJANGO_SUPERUSER_PASSWORD: qwe123
+        HMS_CONF: "{{ app_conf }}"
+
+- name: "Создание и настройка служебных каталогов и файлов"
+  hosts: prod_discounters
+  gather_facts: false
+  tasks:
+    - name: Создание каталогов лога
+      become: yes
+      file:
+        path: "{{ item }}"
+        state: directory
+        recurse: true
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+      with_items:
+        - "{{ log_path_dj4 }}"
+
+    - name: Создание каталогов pid файлов
+      become: yes
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+      with_items:
+        - "{{ pid_path }}"
+
+    - name: Создание  pid файлов
+      become: yes
+      file:
+        path: "{{ item }}"
+        state: touch
+        owner: "{{app_user}}"
+        group: "{{app_user}}"
+      with_items:
+        - "{{ pid_path }}/{{ app_name_dj4 }}-celery.pid"
+        - "{{ pid_path }}/{{ app_name_dj4 }}-beat.pid"
+        - "{{ pid_path }}/{{ app_name_dj4 }}-flower.pid"
+
+- name: "Настройка служб"
+  hosts: prod_discounters
+  gather_facts: false
+  tasks:
+    - name: Создание конфигов NGINX
+      become: yes
+      template:
+        src: 'templates/nginx.conf.j2'
+        dest: '{{ nginx_conf_path }}/nginx-{{ inventory_hostname }}.conf'
+        mode: '0644'
+        owner: "{{app_user}}"
+
+    - name: Создание конфига UWSGI
+      become: yes
+      template:
+        src: 'templates/uwsgi-dj4.ini.j2'
+        dest: '{{ uwsgi_conf_path }}/{{ app_name_dj4 }}.ini'
+        mode: '0644'
+        owner: "{{app_user}}"
+
+    - name: Открытие порта приложения
+      become: yes
+      firewalld:
+        port: "{{ app_port }}/tcp"
+        permanent: yes
+        state: enabled
+        immediate: true
+    
+    - name: Открытие порта flower
+      when: flower_use == true
+      become: yes
+      firewalld:
+        port: "{{ flower_port }}/tcp"
+        permanent: yes
+        state: enabled
+        immediate: true
+
+- name: "Поиск уникальных адресов серверов из группы prod_discounters"
+  hosts: prod_discounters
+  gather_facts: false
+  vars:
+    ansible_hosts: "{{ groups.prod_discounters |
+                         map('extract', hostvars, 'ansible_host')|
+                         list }}" # получаем список серверов из hosts
+    ansible_hosts_dict: "{{ dict(groups.prod_discounters|zip(ansible_hosts)) }}" # создаем словарь по типу 'название переменной:адрес сервера'
+  tasks:
+    - add_host: # преобразовываем словарь в список
+        groups: prod_unique_discounters_hosts # создаем новую группу с уникальными адресами серверов
+        host: "{{ item.1.0.key }}"
+        ansible_host: "{{ item.0 }}"
+      loop: "{{ ansible_hosts_dict|dict2items|groupby('value') }}"
+      run_once: true
+      register: result
+
+
+- name: "Перезапуск NGINX, UWSGI и Redis"
+  hosts: prod_unique_discounters_hosts
+  gather_facts: false
+  tasks:
+    - name: Перезапускаем NGINX
+      become: yes
+      systemd:
+        name: nginx
+        state: restarted
+    - name: Перезапускаем UWSGI
+      become: yes
+      systemd:
+        name: uwsgi
+        state: restarted
+    - name: Redis (автозапуск и запуск)
+      become: yes
+      systemd:
+        name: redis
+        enabled: true
+        state: started
+
+

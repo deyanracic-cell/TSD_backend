@@ -1,0 +1,67 @@
+{% extends './for_form.html' %}
+{% block title %}Авторизация{% endblock %}
+{% block content %}
+    <style>
+    body {
+    color: #8e8d7c;
+    background: #1e1d14;
+    }
+    input {
+    background-color: #1e1d14;
+    color: #8e8d7c
+    }
+
+    .blog {
+        text-align: right;
+        margin-right: 44%;
+        margin-top: 20%;
+        }
+
+
+    .b1 {
+        background: #1e1d14; /* цвет фона */
+        color: #8e8d7c; /* буквы */
+        font-size: 10pt; /* Размер шрифта в пунктах */
+        font-family: 'Crimson Text', serif;
+        margin-left: 48.5%;
+       }
+
+    .header {            /* для заголовков */
+        margin: 1px;
+        color: #8e8d7c;
+        font-size: 15pt;
+        }
+    .table_class {
+        border-collapse: collapse; /*убираем пустые промежутки между ячейками*/
+        /*border: 1px solid #8e8d7c;*/
+    }
+
+    .th_class {
+        border: 1px solid #8e8d7c;
+    }
+    .tr_class {
+        border: 1px solid #8e8d7c;
+
+    }
+
+    .th_class_reader {
+        width: 600px;
+        border: 1px solid #8e8d7c;
+    }
+
+    .button{
+        background: #1e1d14; /* цвет фона */
+        color: #8e8d7c; /* буквы */
+        font-size: 10pt; /* Размер шрифта в пунктах */
+        font-family: 'Crimson Text', serif;
+        margin-left: 20%;
+        margin-top: 0.5%;
+    }
+
+    </style>
+    <form class="blog" action="/api/skud/result" method="GET">
+      {% csrf_token %}
+      {{ form.as_p }}
+        <button class="button" type="submit">Отправить</button>
+    </form>
+{% endblock %}

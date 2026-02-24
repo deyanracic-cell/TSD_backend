@@ -1,0 +1,122 @@
+---
+- name: "Поиск уникальных адресов серверов из группы host"
+  hosts: prod
+  gather_facts: false
+  vars:
+    ansible_hosts: "{{ ansible_play_hosts_all|
+                         map('extract', hostvars, 'ansible_host')|
+                         list }}" # получаем список серверов из hosts
+    ansible_hosts_dict: "{{ dict(ansible_play_hosts_all|zip(ansible_hosts)) }}" # создаем словарь по типу 'название переменной:адрес сервера'
+  tasks:
+    - add_host: # преобразовываем словарь в список
+        groups: prod_unique_hosts # создаем новую группу с уникальными адресами серверов
+        host: "{{ item.1.0.key }}"
+        ansible_host: "{{ item.0 }}"
+      loop: "{{ ansible_hosts_dict|dict2items|groupby('value') }}"
+      run_once: true
+      register: result
+
+- name: "Производим необходимые настройки на сервере"
+  hosts: prod_unique_hosts
+  gather_facts: no
+  tasks:
+    - name: Установка пакетов ОС.
+      become: yes
+      yum:
+        name:
+          - python2-virtualenv
+          - python2-pip
+          - git
+        state: present
+
+    - name: Обновление версии pip
+      become: yes
+      shell:
+        pip2 install --upgrade "pip < 21.0"
+
+
+- name: "Деплоим hms на сервер"
+  hosts: prod
+  gather_facts: false
+  vars:
+    source_dir: "{{playbook_dir}}/../"
+  tasks:
+    - name: Создаем папки для django проекта
+      ansible.builtin.file:
+        path: '{{ app_path }}'
+        mode: '0755'
+        owner: dev
+        state: directory
+
+    - name: Загрузка django проекта на сервер используя rsync
+      synchronize:
+        mode: push
+        src: "{{ source_dir }}"
+        dest: "{{ app_path }}"
+        delete: yes
+        recursive: yes
+        rsync_opts:
+          - "--exclude-from={{ source_dir }}/.gitignore"
+          - "--exclude=.*"
+
+    - name: Настройка virtualenv
+      pip:
+        requirements: "{{ app_path }}/requirements.txt"
+        virtualenv: "{{ app_venv }}"
+        virtualenv_python: python2
+
+    # Для корректной работы модуля django_manage необходимо разрешить исполнение manage.py
+    - name: Настройка прав на manage.py
+      ansible.builtin.file:
+        path: "{{ app_path }}/manage.py"
+        mode: '0755'
+
+#    - name: Миграция базы # на рабочем серверах нету базы поэтому миграция временно отключена
+#      ansible.builtin.django_manage:
+#        command: "migrate"
+#        app_path: "{{ app_path }}"
+#        virtualenv: "{{ app_venv }}"
+
+#    - name: Сборка статики
+#      ansible.builtin.django_manage:
+#        command: "collectstatic"
+#        app_path: "{{ app_path }}"
+#        virtualenv: "{{ app_venv }}"
+
+    - name: Создание конфигов NGINX
+      template:
+        src: 'templates/nginx.conf.j2'
+        dest: '{{ nginx_conf_path }}/nginx-{{ inventory_hostname }}.conf'
+        mode: '0644'
+        owner: dev
+
+    - name: Создание конфигов UWSGI
+      template:
+        src: 'templates/uwsgi.ini.j2'
+        dest: '{{ uwsgi_conf_path }}/{{ app_user }}-api-{{ inventory_hostname }}.ini'
+        mode: '0644'
+        owner: dev
+
+    - name: Открытие новых портов
+      become: yes
+      firewalld:
+        port: "{{ app_port }}/tcp"
+        permanent: yes
+        state: enabled
+        immediate: true
+
+- name: "Перезапускаем NGINX и UWSGI"
+  hosts: prod_unique_hosts
+  gather_facts: no
+  tasks:
+    - name: Перезапускаем NGINX
+      become: yes
+      systemd:
+        name: nginx
+        state: restarted
+
+    - name: Перезапускаем UWSGI
+      become: yes
+      systemd:
+        name: uwsgi
+        state: restarted

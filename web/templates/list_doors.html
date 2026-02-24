@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Список контроллеров SCUD</title>
+     <style type="text/css">
+       TABLE {
+           text-align: center;
+           width: 95vw;
+           border-collapse: collapse;
+       }
+       TD{
+           padding: 2px;
+           border: 1px solid black;
+           font-size: 14px;
+       }
+       TH {
+           padding: 5px;
+           border: 1px solid black;
+           font-size: 20px;
+           font-weight: 800;
+       }
+       
+        DIV {
+            text-align: center
+        }
+
+
+
+  </style>
+</head>
+<body>
+<h1>Список контроллеров SCUD</h1>
+
+<div>
+    <table>
+        <tr>
+            <th>
+                Название
+            </th>
+            <th>
+                Описание
+            </th>            
+            <th>
+                Номер
+            </th>
+        </tr>
+        {% for item in data %}
+            <tr>
+                <td>
+                    {{ item.name }}
+                </td>
+                <td>
+                    {{ item.descipt }}
+                </td>                
+                <td>
+                    {{ item.num }}
+                </td>
+
+            </tr>
+        {% endfor %}
+    </table>
+</div>
+</body>
+</html>

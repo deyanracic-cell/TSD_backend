@@ -1,0 +1,56 @@
+[uwsgi]
+project = {{ app_name_dj4 }}
+username = {{ app_user }}
+base = /home/%(username)
+chdir = {{ app_path_dj4 }}
+wsgi-file = nevada/wsgi.py
+
+master = true
+processes = 5
+
+buffer-size = 65535
+
+uid = %(username)
+socket = /run/uwsgi/%(project).sock
+chown-socket = %(username):nginx
+chmod-socket = 660
+vacuum = true
+
+env = HMS_CONF={{ app_conf }}
+
+plugin = python38
+virtualenv = {{ app_venv_dj4 }}
+touch-reload = {{ uwsgi_touch_reload_path }}/%(project).touch
+
+logto2  = {{ uwsgi_log_path_logto2_dj4 }}
+daemonize  = {{ uwsgi_log_path_daemonize_dj4 }}
+
+enable-threads = true
+lazy-apps = true
+
+harakiri = 600
+max-requests = 2000
+reload-on-as = 512
+reload-on-rss = 192
+limit-as = 1024
+cpu-affinity = 3
+
+{% if celery_use == true %}
+# Celery
+celery_bin = %(virtualenv)/bin/celery
+celery_pid = {{pid_path}}/%(project)-celery.pid
+celery_logfile = {{celery_log}}
+celery_worker_name = worker.{{app_name}}
+beat_schedule_file={{pid_path}}/%(project)-celerybeat-schedule.db
+smart-attach-daemon = %(celery_pid) %(celery_bin) -A nevada.celery worker --beat -n %(celery_worker_name) --schedule=%(beat_schedule_file) --logfile=%(celery_logfile) --loglevel=INFO --time-limit=1200 --concurrency=2 --pidfile=%(celery_pid)
+{% endif %}
+
+{% if flower_use == true %}
+# Flower
+flower_pid = {{pid_path}}/%(project)-flower.pid
+flower_logfile = {{flower_log_path}}
+flower_basic_auth = hms:qwe123
+flower_db = {{pid_path}}/%(project)-flower.db
+smart-attach-daemon2 = %(flower_pid) %(virtualenv)/bin/celery -A nevada.celery flower --address={{ansible_host}} --port={{flower_port}} --pidfile=%(flower_pid) --persistent=True --db=%(flower_db) --basic_auth=%(flower_basic_auth)
+{% endif %}
+

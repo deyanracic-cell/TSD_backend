@@ -1,0 +1,36 @@
+[uwsgi]
+project = {{ app_name }}
+username = {{ app_user }}
+base = /home/%(username)
+chdir = {{ app_path }}
+wsgi-file = nevada/wsgi.py
+
+master = true
+processes = 1
+
+buffer-size = 65535
+
+uid = %(username)
+socket = /run/uwsgi/%(project).sock
+chown-socket = %(username):%(username)
+chmod-socket = 660
+vacuum = true
+
+env = HMS_CONF={{ app_conf }}
+
+plugin = python
+virtualenv = {{ app_venv }}
+touch-reload = {{ uwsgi_touch_reload_path }}/%(project).touch
+
+logto2  = {{ uwsgi_log_path_logto2 }}
+daemonize  = {{ uwsgi_log_path_daemonize }}
+
+enable-threads = true
+lazy-apps = true
+
+harakiri = 600
+max-requests = 2000
+reload-on-as = 512
+reload-on-rss = 192
+limit-as = 1024
+cpu-affinity = 3

@@ -1,0 +1,122 @@
+---
+- name: "Поиск уникальных адресов серверов из группы host"
+  hosts: dev
+  gather_facts: false
+  vars:
+    ansible_hosts: "{{ ansible_play_hosts_all|
+                         map('extract', hostvars, 'ansible_host')|
+                         list }}" # получаем список серверов из hosts
+    ansible_hosts_dict: "{{ dict(ansible_play_hosts_all|zip(ansible_hosts)) }}" # создаем словарь по типу 'название переменной:адрес сервера'
+  tasks:
+    - add_host: # преобразовываем словарь в список
+        groups: dev_unique_hosts # создаем новую группу с уникальными адресами серверов
+        host: "{{ item.1.0.key }}"
+        ansible_host: "{{ item.0 }}"
+      loop: "{{ ansible_hosts_dict|dict2items|groupby('value') }}"
+      run_once: true
+      register: result
+
+- name: "Производим необходимые настройки на сервере"
+  hosts: dev_unique_hosts
+  gather_facts: no
+  tasks:
+    - name: Установка пакетов ОС.
+      become: yes
+      yum:
+        name:
+          - python2-virtualenv
+          - python2-pip
+          - git
+        state: present
+
+    - name: Обновление версии pip
+      become: yes
+      shell:
+        pip2 install --upgrade "pip < 21.0"
+
+- name: "Деплой hms на тестовый сервер"
+  hosts: dev
+  environment:
+    HMS_CONF: "{{ app_conf }}"
+  gather_facts: no
+  vars:
+    source_dir: "{{playbook_dir}}/../"
+  tasks:
+    - name: Загрузка файлов на сервер через rsync
+      synchronize:
+        mode: push
+        src: "{{source_dir}}"
+        dest: "{{ app_path }}"
+        delete: yes
+        recursive: yes
+        rsync_opts:
+          - "--exclude-from={{ source_dir }}/.gitignore"
+          - "--exclude=.*"
+
+    - name: Настройка virtualenv (python 2)
+      pip:
+        requirements: "{{ app_path }}/requirements.txt"
+        virtualenv: "{{ app_venv }}"
+        virtualenv_python: python2
+
+    - name: Настройка прав на manage.py
+      ansible.builtin.file:
+        path: "{{ app_path }}/manage.py"
+        mode: '0755'
+
+#    - name: Миграция базы # на рабочем серверах нету базы поэтому миграция временно отключена
+#      ansible.builtin.django_manage:
+#        command: "migrate"
+#        app_path: "{{ app_path }}"
+#        virtualenv: "{{ app_venv }}"
+
+    - name: Сборка статики
+      ansible.builtin.django_manage:
+        command: "collectstatic"
+        app_path: "{{ app_path }}"
+        virtualenv: "{{ app_venv }}"
+
+    - name: Создание каталогов лога
+      file:
+        path: "{{ item }}"
+        state: directory
+      with_items:
+        - "{{ log_path }}"
+
+    - name: Создание конфига UWSGI
+      template:
+        src: 'templates/uwsgi-dev.ini.j2'
+        dest: '{{ uwsgi_conf_path }}/{{ app_name }}.ini'
+        mode: '0644'
+        owner: dev
+
+    - name: Создание конфигов NGINX
+      template:
+        src: 'templates/nginx-dev.conf.j2'
+        dest: '{{ nginx_conf_path }}/{{ app_name }}.conf'
+        mode: '0644'
+        owner: dev
+
+    - name: Открытие порта приложения
+      become: yes
+      firewalld:
+        port: "{{ app_port }}/tcp"
+        permanent: yes
+        state: enabled
+        immediate: true
+
+- name: "Перезапускаем NGINX и UWSGI"
+  hosts: dev_unique_hosts
+  gather_facts: no
+  tasks:
+    - name: Перезапускаем NGINX
+      become: yes
+      systemd:
+        name: nginx
+        state: restarted
+
+    - name: Перезапускаем UWSGI
+      become: yes
+      systemd:
+        name: uwsgi
+        state: restarted

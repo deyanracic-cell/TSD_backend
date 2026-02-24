@@ -1,0 +1,28 @@
+[tool.mypy]
+plugins = 'mypy_drf_plugin.main'
+ignore_missing_imports = false
+
+[[tool.mypy.overrides]]
+module = [
+  "constance",
+  "constance.*",
+  "kafka",
+  "kafka.*",
+  "rest_framework_mongoengine",
+  "rest_framework_mongoengine.*",
+  "pymssql",
+  "pymssql.*",
+  "komtet_kassa_sdk",
+  "komtet_kassa_sdk.*",
+  "pyodbc",
+  "pyodbc.*",
+  "zpl",
+  "zpl.*",
+  "pdfkit",
+  "pdfkit.*",
+  "debug_toolbar",
+  "debug_toolbar.*",
+  "deepdiff",
+  "deepdiff.*",
+]
+ignore_missing_imports = true

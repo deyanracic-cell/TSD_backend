@@ -1,0 +1,3195 @@
+dev:
+  vars:
+    app_user: dev
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs/{{ app_name }}'
+    log_path_dj4: '{{log_path}}-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: true
+    celery_log: '{{ log_path_dj4 }}/celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: true
+    flower_log_path: '{{ log_path_dj4 }}/flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    uwsgi_conf_path: '/home/{{ app_user }}/config/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/config/nginx.d'
+    nginx_error_log: '{{ log_path }}/nginx.error.log'
+    nginx_access_log: '{{ log_path }}/nginx.access.log'
+
+    nginx_error_log_dj4: '{{ log_path_dj4 }}/nginx-dj4.error.log'
+    nginx_access_log_dj4: '{{ log_path_dj4 }}/nginx-dj4.access.log'
+
+    path_to_static: '/home/dev/web'
+  hosts:
+    test:
+      flower_use: true
+      flower_port: 5566
+      app_port: '80'
+      app_conf: dev.conf
+      ansible_host: rn-hms-mobile-test.samberi.com
+    eshop:
+      
+      flower_use: true
+      flower_port: 5567
+      app_port: '8091'
+      app_conf: dev_eshop.conf
+      ansible_host: rn-hms-mobile-test.samberi.com
+    eshop-new:
+      
+      flower_use: true
+      flower_port: 5568
+      app_port: '8092'
+      app_conf: dev_eshop_new.conf
+      ansible_host: rn-hms-mobile-test.samberi.com
+
+hypermarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: true
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: true
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    s1:
+      ansible_host: s1-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s2:
+      ansible_host: s2-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s3:
+      ansible_host: s3-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s4:
+      ansible_host: s4-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s5:
+      ansible_host: s5-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s6:
+      ansible_host: s6-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s7:
+      ansible_host: s7-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s8:
+      ansible_host: s8-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+      timeout_1C: '7'
+    s9:
+      ansible_host: s9-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s10:
+      ansible_host: s10-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s11:
+      ansible_host: s11-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s12:
+      ansible_host: s12-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s13:
+      ansible_host: s13-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s14:
+      ansible_host: s14-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s15:
+      ansible_host: s15-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s16:
+      ansible_host: s16-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s17:
+      ansible_host: s17-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s18:
+      ansible_host: s18-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s19:
+      ansible_host: s19-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+      timeout_1C: '7'
+    s20:
+      ansible_host: s20-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s21:
+      ansible_host: s21-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s22:
+      ansible_host: s22-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s23:
+      ansible_host: s23-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s24:
+      ansible_host: s24-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s25:
+      ansible_host: s25-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s26:
+      ansible_host: s26-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+      timeout_1C: '7'
+    s27:
+      ansible_host: s27-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s31:
+      ansible_host: s31-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+      timeout_1C: '7'
+    s32:
+      ansible_host: s32-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+      timeout_1C: '7'
+    s33:
+      ansible_host: s33-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    s47:
+      ansible_host: s47-hms-mobile.samberi.com
+      aorder: 'd25-az.samberi.com'
+    s48:
+      ansible_host: s48-hms-mobile.samberi.com
+      aorder: 's25-az01.samberi.com'
+
+new_hypermarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: true
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: true
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    s1:
+      ansible_host: s1-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+    #s4:
+    #  ansible_host: s4-hms-mobile.samberi.com
+    #  aorder: '{{ inventory_hostname }}-az01'
+    s9:
+      ansible_host: s9-hms-mobile.samberi.com
+      aorder: '{{ inventory_hostname }}-az01'
+
+discounters:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '10'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    d01:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1001'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d02:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1002'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d03:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1003'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d04:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1004'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d05:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1005'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d06:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1006'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d07:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1007'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d08:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1008'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d09:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1009'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d10:
+      ansible_host: d00-hms-mobile01.samberi.com
+      app_port: '1010'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d11:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1011'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d12:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1012'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d14:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1014'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d15:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1015'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d16:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1016'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d17:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1017'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d18:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1018'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d19:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1019'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d20:
+      ansible_host: d00-hms-mobile02.samberi.com
+      app_port: '1020'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms02.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d21:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1021'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d22:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1022'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d23:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1023'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d25:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1025'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d26:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1026'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d27:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1027'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d28:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1028'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d30:
+      ansible_host: d00-hms-mobile03.samberi.com
+      app_port: '1030'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d31:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1031'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d32:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1032'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d33:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1033'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d34:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1034'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d35:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1035'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d36:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1036'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d37:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1037'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d38:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1038'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d39:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1039'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d40:
+      ansible_host: d00-hms-mobile04.samberi.com
+      app_port: '1040'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms03.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d41:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1041'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d42:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1042'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d43:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1043'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d44:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1044'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d45:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1045'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d46:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1046'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d47:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1047'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d48:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1048'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d49:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1049'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d50:
+      ansible_host: d00-hms-mobile05.samberi.com
+      app_port: '1050'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d52:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1052'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d54:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1054'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d56:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1056'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d57:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1057'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d58:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1058'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d59:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1059'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d60:
+      ansible_host: d00-hms-mobile06.samberi.com
+      app_port: '1060'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d61:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1061'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d62:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1062'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d63:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1063'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d64:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1064'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d65:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1065'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d66:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1066'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d67:
+      ansible_host: d00-hms-mobile07.samberi.com
+      app_port: '1067'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d70:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1070'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d72:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1072'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d73:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1073'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d74:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1074'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d75:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1075'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d76:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1076'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d77:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1077'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d78:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1078'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d79:
+      ansible_host: d00-hms-mobile08.samberi.com
+      app_port: '1079'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d80:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1080'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d82:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1082'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d83:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1083'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d84:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1084'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d86:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1086'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d87:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1087'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d88:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1088'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d89:
+      ansible_host: d00-hms-mobile09.samberi.com
+      app_port: '1089'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d90:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1090'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d91:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1091'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d92:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1092'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d93:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1093'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d94:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1094'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d95:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1095'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d97:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '1097'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d102:
+      ansible_host: d00-hms-mobile11.samberi.com
+      app_port: '1102'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d103:
+      ansible_host: d00-hms-mobile11.samberi.com
+      app_port: '1103'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d104:
+      ansible_host: d00-hms-mobile11.samberi.com
+      app_port: '1104'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d105:
+      ansible_host: d00-hms-mobile11.samberi.com
+      app_port: '1105'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d106:
+      ansible_host: d00-hms-mobile11.samberi.com
+      app_port: '1106'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d111:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1111'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d112:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1112'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d113:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1113'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d114:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1114'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d115:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1115'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d116:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1116'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d117:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1117'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d118:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1118'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d119:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1119'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d120:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1120'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d121:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1121'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d122:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1122'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d130:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1130'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d131:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1131'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d132:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1132'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d133:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1133'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d134:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1134'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d135:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1135'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d136:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1136'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d137:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1137'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d138:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1138'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d139:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '1139'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms13.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d143:
+      ansible_host: d00-hms-mobile14.samberi.com
+      app_port: '1143'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms14.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d144:
+      ansible_host: d00-hms-mobile14.samberi.com
+      app_port: '1144'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms14.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d145:
+      ansible_host: d00-hms-mobile14.samberi.com
+      app_port: '1145'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms14.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d150:
+      ansible_host: d00-hms-mobile14.samberi.com
+      app_port: '1150'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms14.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d151:
+      ansible_host: d00-hms-mobile14.samberi.com
+      app_port: '1151'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    fkpl:
+      ansible_host: d00-hms-mobile12.samberi.com
+      app_port: '2001'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d201:
+      ansible_host: d00-hms-mobile21.samberi.com
+      app_port: '1201'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms21.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d202:
+      ansible_host: d00-hms-mobile21.samberi.com
+      app_port: '1202'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms21.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d203:
+      ansible_host: d00-hms-mobile21.samberi.com
+      app_port: '1203'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms21.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d204:
+      ansible_host: d00-hms-mobile21.samberi.com
+      app_port: '1204'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms21.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d207:
+      ansible_host: d00-hms-mobile21.samberi.com
+      app_port: '1207'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms21.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d210:
+      ansible_host: d00-hms-mobile21.samberi.com
+      app_port: '1210'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms21.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d212:
+      ansible_host: d00-hms-mobile22.samberi.com
+      app_port: '1212'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d213:
+      ansible_host: d00-hms-mobile22.samberi.com
+      app_port: '1213'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d214:
+      ansible_host: d00-hms-mobile22.samberi.com
+      app_port: '1214'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d215:
+      ansible_host: d00-hms-mobile22.samberi.com
+      app_port: '1215'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d219:
+      ansible_host: d00-hms-mobile22.samberi.com
+      app_port: '1219'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d220:
+      ansible_host: d00-hms-mobile22.samberi.com
+      app_port: '1220'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d221:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1221'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d222:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1222'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d223:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1223'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d224:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1224'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d225:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1225'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d226:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1226'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d227:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1227'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d228:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1228'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d229:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1229'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d230:
+      ansible_host: d00-hms-mobile23.samberi.com
+      app_port: '1230'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d231:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1231'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d232:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1232'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d233:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1233'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d234:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1234'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d236:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1236'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms23.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d241:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1241'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d242:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1242'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d244:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1244'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d245:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1245'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d246:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1246'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d247:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1247'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d249:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1249'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d251:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1251'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms26.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d252:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1252'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d253:
+      ansible_host: d00-hms-mobile24.samberi.com
+      app_port: '1253'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d254:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1254'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d255:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1255'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d256:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1256'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d257:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1257'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://d00-hms25.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d258:
+      ansible_host: d00-hms-mobile25.samberi.com
+      app_port: '1258'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms26.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d260:
+      ansible_host: d00-hms-mobile26.samberi.com
+      app_port: '1260'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms26.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d263:
+      ansible_host: d00-hms-mobile26.samberi.com
+      app_port: '1263'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d266:
+      ansible_host: d00-hms-mobile26.samberi.com
+      app_port: '1266'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d267:
+      ansible_host: d00-hms-mobile26.samberi.com
+      app_port: '1267'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms26.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d268:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1268'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d269:
+      ansible_host: d00-hms-mobile26.samberi.com
+      app_port: '1269'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d275:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1275'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d276:
+      ansible_host: d00-hms-mobile26.samberi.com
+      app_port: '1276'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d277:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1277'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d278:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1278'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d285:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1285'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d290:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1290'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d292:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1292'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d301:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1301'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d302:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1302'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d303:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1303'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d304:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1304'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d305:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1305'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d306:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1306'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d307:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1307'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d309:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1309'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d310:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1310'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d311:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1311'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d312:
+      ansible_host: d00-hms-mobile31.samberi.com
+      app_port: '1312'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms31.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d320:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1320'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d321:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1321'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d322:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1322'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d325:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1325'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d327:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1327'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d328:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1328'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d329:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1329'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d330:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1330'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d331:
+      ansible_host: d00-hms-mobile33.samberi.com
+      app_port: '1331'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms33.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d333:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1333'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms32.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d335:
+      ansible_host: d00-hms-mobile32.samberi.com
+      app_port: '1335'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms33.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d337:
+      ansible_host: d00-hms-mobile33.samberi.com
+      app_port: '1337'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms33.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d339:
+      ansible_host: d00-hms-mobile33.samberi.com
+      app_port: '1339'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms33.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d401:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1401'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d402:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1402'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d403:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1403'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d404:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1404'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms24.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d405:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1405'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d406:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1406'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d407:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1407'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d408:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1408'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d409:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1409'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d410:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1410'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d411:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1411'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d412:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1412'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d413:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1413'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms41.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d420:
+      ansible_host: d00-hms-mobile41.samberi.com
+      app_port: '1420'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d421:
+      ansible_host: d00-hms-mobile42.samberi.com
+      app_port: '1421'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d422:
+      ansible_host: d00-hms-mobile42.samberi.com
+      app_port: '1422'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d427:
+      ansible_host: d00-hms-mobile42.samberi.com
+      app_port: '1427'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d428:
+      ansible_host: d00-hms-mobile42.samberi.com
+      app_port: '1428'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d430:
+      ansible_host: d00-hms-mobile42.samberi.com
+      app_port: '1430'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d431:
+      ansible_host: d00-hms-mobile42.samberi.com
+      app_port: '1431'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms42.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d433:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1433'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d434:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1434'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d439:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1439'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d440:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1440'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d441:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1441'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d444:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1444'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d445:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1445'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d447:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1447'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d448:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1448'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d450:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1450'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d501:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1501'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d502:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1502'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d503:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1503'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d504:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1504'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d505:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1505'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d506:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1506'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d507:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1507'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d508:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1508'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d509:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1509'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d510:
+      ansible_host: d00-hms-mobile51.samberi.com
+      app_port: '1510'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms51.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d511:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1511'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d512:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1512'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d513:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1513'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d514:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1514'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d515:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1515'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d516:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1516'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d517:
+      ansible_host: d00-hms-mobile52.samberi.com
+      app_port: '1517'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms52.samberi.com/hms-{{ inventory_hostname }}/hs"
+    ch04:
+      ansible_host: d00-hms-mobile10.samberi.com
+      app_port: '2004'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    fk:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2000'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    pcoif:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2001'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    prpc:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2002'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    pcgb:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2003'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    pct:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2004'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    fkplb:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2005'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms12.samberi.com/hms-{{ inventory_hostname }}/hs"
+    sco:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2006'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    pcssi:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2007'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    pcch:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2008'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    pchs:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2009'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    hco:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '2010'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    sbtabel:
+      ansible_host: d00-hms-mobile.samberi.com
+      app_port: '4000'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+new_discounters:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    d275:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1275'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d285:
+      ansible_host: d00-hms-mobile27.samberi.com
+      app_port: '1285'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms27.samberi.com/hms-{{ inventory_hostname }}/hs"
+    d447:
+      ansible_host: d00-hms-mobile43.samberi.com
+      app_port: '1447'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://d00-hms43.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+supermarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    s34:
+      
+      celery_use: true
+      flower_port: 5534
+      flower_use: false
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1034'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s35:
+      
+      celery_use: true
+      flower_port: 5535
+      flower_use: false
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1035'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s36:
+      
+      celery_use: true
+      flower_port: 5536
+      flower_use: false
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1036'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s37:
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1037'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s38:
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1038'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s39:
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1039'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s40:
+      
+      celery_use: true
+      flower_port: 5540
+      flower_use: false
+      ansible_host: s00-hms-mobile04.samberi.com
+      app_port: '1040'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s41:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1041'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s42:
+      
+      celery_use: true
+      flower_port: 5542
+      flower_use: false
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1042'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s43:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1043'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s44:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1044'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s45:
+      
+      celery_use: true
+      flower_port: 5545
+      flower_use: false
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1045'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s46:
+      
+      celery_use: true
+      flower_port: 5546
+      flower_use: false
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1046'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s49:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1049'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s51:
+      ansible_host: s00-hms-mobile06.samberi.com
+      app_port: '1051'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://d00-hms22.samberi.com/hms-d217/hs"
+    s52:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1052'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s54:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1054'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s55:
+      
+      celery_use: true
+      flower_port: 5555
+      flower_use: false
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1055'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s57:
+      ansible_host: s00-hms-mobile06.samberi.com
+      app_port: '1057'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s58:
+      ansible_host: s00-hms-mobile06.samberi.com
+      app_port: '1058'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s59:
+      ansible_host: s00-hms-mobile28.samberi.com
+      app_port: '1059'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://s00-hms28.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s60:
+      
+      celery_use: true
+      flower_port: 5560
+      flower_use: false
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1060'
+      aorder: 's25-az01.samberi.com'
+      address_service1c: "http://s00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s64:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1064'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s65:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1065'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s66:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1066'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s67:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '1067'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s69:
+#      ansible_host: s69-hms-mobile.samberi.com
+#      aorder: '{{ inventory_hostname }}-az01'
+#      address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s70:
+      ansible_host: s00-hms-mobile07.samberi.com
+      app_port: '1070'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s71:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1071'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s72:
+#      ansible_host: s00-hms-mobile08.samberi.com
+#      app_port: '1072'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s73:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1073'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s74:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1074'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s75:
+      
+      celery_use: true
+      flower_port: 5575
+      flower_use: false
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1075'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s76:
+#      
+#      celery_use: true
+#      flower_port: 5576
+#      flower_use: false
+#      ansible_host: s00-hms-mobile08.samberi.com
+#      app_port: '1076'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s77:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1077'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s78:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1078'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s79:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1079'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s80:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1080'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s81:
+      celery_use: true
+      flower_port: 5581
+      flower_use: false
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1081'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s82:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1082'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s83:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1083'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s84:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1084'
+      aorder: 's33-az01.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s85:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1085'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s86:
+#      
+#      celery_use: true
+#      flower_port: 5586
+#      flower_use: false
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1086'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s87:
+#      
+#      celery_use: true
+#      flower_port: 5587
+#      flower_use: false
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1087'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s88:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1088'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s89:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1089'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s90:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1090'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s91:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1091'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s92:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1092'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s95:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1095'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s96:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1096'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s97:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1097'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s98:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1098'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s100:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1100'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s103:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1103'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s103:
+      ansible_host: s00-hms-mobile11.samberi.com
+      app_port: '1103'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s106:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1106'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s106:
+      ansible_host: s00-hms-mobile11.samberi.com
+      app_port: '1106'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s107:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1107'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s107:
+      ansible_host: s00-hms-mobile11.samberi.com
+      app_port: '1107'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s109:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1109'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s109:
+      ansible_host: s00-hms-mobile11.samberi.com
+      app_port: '1109'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s110:
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1110'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+    s110:
+      ansible_host: s00-hms-mobile11.samberi.com
+      app_port: '1110'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+    cafe01:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '4000'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+    hotel01:
+      ansible_host: s00-hms-mobile05.samberi.com
+      app_port: '3000'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+new_supermarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+#    s103-new:
+#      ansible_host: s00-hms-mobile11.samberi.com
+#      app_port: '1103'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s106-new:
+#      ansible_host: s00-hms-mobile11.samberi.com
+#      app_port: '1106'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s107-new:
+#      ansible_host: s00-hms-mobile11.samberi.com
+#      app_port: '1107'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s109-new:
+#      ansible_host: s00-hms-mobile11.samberi.com
+#      app_port: '1109'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s110-new:
+#      ansible_host: s00-hms-mobile11.samberi.com
+#      app_port: '1110'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms11.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+#    s34:
+#      
+#      celery_use: true
+#      flower_port: 5534
+#      flower_use: false
+#      ansible_host: s00-hms-mobile04.samberi.com
+#      app_port: '1034'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s35:
+#      
+#      celery_use: true
+#      flower_port: 5535
+#      flower_use: false
+#      ansible_host: s00-hms-mobile04.samberi.com
+#      app_port: '1035'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s36:
+#      
+#      celery_use: true
+#      flower_port: 5536
+#      flower_use: false
+#      ansible_host: s00-hms-mobile04.samberi.com
+#      app_port: '1036'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s40:
+#      
+#      celery_use: true
+#      flower_port: 5540
+#      flower_use: false
+#      ansible_host: s00-hms-mobile04.samberi.com
+#      app_port: '1040'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms04.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s42:
+#      
+#      celery_use: true
+#      flower_port: 5542
+#      flower_use: false
+#      ansible_host: s00-hms-mobile05.samberi.com
+#      app_port: '1042'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s45:
+#      
+#      celery_use: true
+#      flower_port: 5545
+#      flower_use: false
+#      ansible_host: s00-hms-mobile05.samberi.com
+#      app_port: '1045'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s46:
+#      
+#      celery_use: true
+#      flower_port: 5546
+#      flower_use: false
+#      ansible_host: s00-hms-mobile05.samberi.com
+#      app_port: '1046'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s55:
+#      
+#      celery_use: true
+#      flower_port: 5555
+#      flower_use: false
+#      ansible_host: s00-hms-mobile05.samberi.com
+#      app_port: '1055'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms05.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s60:
+#      
+#      celery_use: true
+#      flower_port: 5560
+#      flower_use: false
+#      ansible_host: s00-hms-mobile05.samberi.com
+#      app_port: '1060'
+#      aorder: 's25-az01.samberi.com'
+#      address_service1c: "http://s00-hms06.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s75:
+#      
+#      celery_use: true
+#      flower_port: 5575
+#      flower_use: false
+#      ansible_host: s00-hms-mobile08.samberi.com
+#      app_port: '1075'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s76:
+#      
+#      celery_use: true
+#      flower_port: 5576
+#      flower_use: false
+#      ansible_host: s00-hms-mobile08.samberi.com
+#      app_port: '1076'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    # s81:
+#    #   
+#    #   celery_use: true
+#    #   flower_port: 5581
+#    #   flower_use: true
+#    #   ansible_host: s00-hms-mobile09.samberi.com
+#    #   app_port: '1081'
+#    #   aorder: 'd25-az.samberi.com'
+#    #   address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s86:
+#      
+#      celery_use: true
+#      flower_port: 5586
+#      flower_use: false
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1086'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+#    s87:
+#      
+#      celery_use: true
+#      flower_port: 5587
+#      flower_use: false
+#      ansible_host: s00-hms-mobile09.samberi.com
+#      app_port: '1087'
+#      aorder: 'd25-az.samberi.com'
+#      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+kuper_supermarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: true
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    s96:
+      
+      celery_use: true
+      flower_use: false
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1096'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+yandex_supermarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: true
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    s72:
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1072'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+      celery_use: true
+    s76:
+      flower_port: 5576
+      ansible_host: s00-hms-mobile08.samberi.com
+      app_port: '1076'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms08.samberi.com/hms-{{ inventory_hostname }}/hs"
+      celery_use: true
+    s85:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1085'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+      celery_use: true
+    s86:
+      flower_port: 5586
+      flower_use: false
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1086'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+      celery_use: true
+    s87:
+      flower_port: 5587
+      flower_use: false
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1087'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms09.samberi.com/hms-{{ inventory_hostname }}/hs"
+      celery_use: true
+    s96:
+      ansible_host: s00-hms-mobile09.samberi.com
+      app_port: '1096'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms10.samberi.com/hms-{{ inventory_hostname }}/hs"
+      celery_use: true
+
+minimarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    shop_url: '{{ inventory_hostname }}.hms.raz2va.ru'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    m2:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m6:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m8:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m9:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m10:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m12:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m14:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m16:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://server-m16.samberi.com/hms-16/hs"
+    m18:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m20:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m21:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m22:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m25:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m27:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m29:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m30:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m31:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m33:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m35:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m36:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m37:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m39:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m40:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m41:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m43:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m44:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m45:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m46:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m49:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m50:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m51:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m52:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m53:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m54:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m56:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m57:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m58:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m59:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m60:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m61:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m62:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m63:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m64:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m65:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m66:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m67:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m68:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m69:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m70:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m71:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m72:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m73:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m74:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m75:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m76:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m77:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m78:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m79:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m80:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m81:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m82:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m83:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m84:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m85:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://server-m85.samberi.com/hms-85/hs"
+    m101:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m102:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m103:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m104:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m107:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m108:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m109:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m112:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m116:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m117:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m201:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m203:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m204:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m205:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m206:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m207:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m208:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m209:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m210:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m211:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m212:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m213:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m216:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m217:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m222:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m223:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m301:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m302:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m303:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m304:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m305:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m306:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m307:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m309:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m310:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m312:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m313:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+    m314:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://raz2va-bd01.samberi.com/hms_ee/hs"
+
+new_minimarkets:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    shop_url: '{{ inventory_hostname }}.hms.raz2va.ru'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    m85:
+      ansible_host: 10.18.0.31
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://server-m85.samberi.com/hms-85/hs"
+
+rc:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    rc:
+      ansible_host: rc-hms-mobile.samberi.com
+      app_port: '1001'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms-na/hs"
+    rc2:
+      ansible_host: rc-hms-mobile.samberi.com
+      app_port: '1002'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms_{{ inventory_hostname }}/hs"
+    rc3:
+      ansible_host: rc-hms-mobile.samberi.com
+      app_port: '1003'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://rc-hms.samberi.com/hms_{{ inventory_hostname }}/hs"
+
+pricehit:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    ch03:
+      ansible_host: s00-hms-mobile07.samberi.com
+      app_port: '1067'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+    ch05:
+      ansible_host: s00-hms-mobile07.samberi.com
+      app_port: '1079'
+      aorder: 'd25-az.samberi.com'
+      address_service1c: "http://s00-hms07.samberi.com/hms-{{ inventory_hostname }}/hs"
+
+conter:
+  vars:
+    app_user: hms
+    app_conf: "{{ inventory_hostname }}.conf"
+    app_port: '80'
+
+    app_name: 'hms-api-{{ inventory_hostname }}'
+    app_path: '/home/{{ app_user }}/data/{{ app_name }}'
+    app_venv: '/home/{{ app_user }}/.virtualenvs/{{ app_name }}'
+    log_path: '/home/{{ app_user }}/logs'
+    log_path_dj4: '/home/{{ app_user }}/logs-dj4'
+    pid_path: '/home/{{ app_user }}/run'
+
+    # Celery
+    celery_use: false
+    celery_log: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.celery.log'
+
+    # Параметры разворота flower, по умолчанию он отключен для всех хостов.
+    flower_port: 5566
+    flower_use: false
+    flower_log_path: '{{ log_path_dj4 }}/{{ app_name }}-uwsgi-dj4.flower.log'
+
+    
+
+    # Параметры для новой версии приложения на dj4
+    app_name_dj4: "{{ app_name }}-dj4"
+    app_path_dj4: "{{ app_path }}-dj4"
+    app_venv_dj4: "{{ app_venv }}-dj4"
+
+    address_service1c: "http://{{ inventory_hostname }}-hms.samberi.com/hms/hs"
+    timeout_1C: '5'
+
+    uwsgi_conf_path: '/home/{{ app_user }}/conf/uwsgi'
+    uwsgi_log_path_logto2: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize: '{{ log_path }}/uwsgi-{{ inventory_hostname }}.daemonize.log'
+    uwsgi_touch_reload_path: '/home/{{ app_user }}/reload'
+    uwsgi_socket_path: '/run/uwsgi/{{ app_name }}.sock'
+
+    uwsgi_socket_path_dj4: '/run/uwsgi/{{ app_name }}-dj4.sock'
+    uwsgi_log_path_logto2_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.logto2.log'
+    uwsgi_log_path_daemonize_dj4: '{{ log_path_dj4 }}/uwsgi-dj4-{{ inventory_hostname }}.daemonize.log'
+
+    nginx_conf_path: '/home/{{ app_user }}/conf/nginx'
+    nginx_error_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.error.log'
+    nginx_access_log: '{{ log_path }}/nginx-{{ inventory_hostname }}.access.log'
+
+    nginx_error_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.error.log'
+    nginx_access_log_dj4: '{{ log_path }}/nginx-dj4-{{ inventory_hostname }}.access.log'
+  hosts:
+    test-conter:
+      ansible_host: 172.19.0.16
+      address_service1c: "http://rn-bd02.samberi.com/hms-s16/hs"
+
+
+prod_minimarkets:
+  children:
+#    minimarkets:
+#    new_minimarkets:
+
+prod_rc:
+  children:
+#    rc:
+#    new_rc:
+
+prod_hypermarkets:
+  children:
+    new_hypermarkets:
+#    hypermarkets:
+
+prod_discounters:
+  children:
+#    discounters:
+#    new_discounters:
+
+prod_supermarkets:
+  children:
+#      supermarkets:
+#      new_supermarkets:
+#      kuper_supermarkets:
+      yandex_supermarkets:
+
+prod_pricehit:
+  children:
+#     pricehit:
+#     new_pricehit:
+
+prod_conter:
+  children:
+#     conter:

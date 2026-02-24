@@ -1,0 +1,43 @@
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+{#    <meta name="pdfkit-page-size" content="Legal"/>#}
+{#    <meta name="pdfkit-orientation" content="Landscape"/>#}
+    <meta name="pdfkit-page-width" content="57.5mm"/>
+    <meta name="pdfkit-page-height" content="60mm"/>
+    <meta name="pdfkit-margin-left" content="0"/>
+    <meta name="pdfkit-margin-right" content="0"/>
+    <meta name="pdfkit-margin-top" content="6"/>
+    <meta name="pdfkit-margin-bottom" content="0"/>
+</head>
+<body style="width: 5.75cm; height: 6cm;">
+
+    <div style="
+            height: 100%;
+            width: 100%;
+            position: relative;
+            {#transform: rotate(180deg);#}
+    ">
+
+        <div style="
+                margin: auto;
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 72px;
+                width: 250px;
+        ">
+            <img width="100%" src="data:image/svg+xml;base64,{{ barcode }}">
+            <p style="
+                    display: block;
+                    padding: 0 12px;
+                    font-size: 14px;
+                    margin: 0;
+                    font-family: monospace;
+            ">
+                <span>{{ sum }}р.</span> <span style="float: right;" >{{ date }}</span>
+            </p>
+        </div>
+    </div>
+</body>

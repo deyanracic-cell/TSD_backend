@@ -1,0 +1,48 @@
+server {
+    listen      {{ app_port }} default_server;
+    server_name  _;
+    root       /home/dev/www/default;
+
+    location / {
+
+    }
+
+    location /scripts {
+        location ~ \.py$ {
+            uwsgi_pass unix:/run/uwsgi/scripts.sock;
+            include uwsgi_params;
+            uwsgi_modifier1 9;
+        }
+    }
+
+    location /static {
+        root "{{app_path_dj4}}";
+    }
+
+    # Переключение api ИМ на django 4.
+    location ~^/(api|admin-panel)/ {
+      error_log  {{ nginx_error_log_dj4 }};
+      access_log {{ nginx_access_log_dj4 }};
+
+      include /etc/nginx/uwsgi_params;
+      uwsgi_pass unix:{{ uwsgi_socket_path_dj4 }};
+
+      proxy_set_header X-Real-Ip $remote_addr;
+      proxy_set_header X-Forwarded-For $remote_addr;
+      
+      client_max_body_size        10m;
+      client_body_buffer_size    2048k;
+      uwsgi_buffering             off;
+      proxy_connect_timeout       600;
+      proxy_send_timeout          600;
+      proxy_read_timeout          600;
+      send_timeout                600;
+      uwsgi_read_timeout          600;
+    }
+
+    location /upload/ {
+        proxy_pass https://shop.samberi.com/upload/;
+        proxy_redirect off;
+    }
+
+}

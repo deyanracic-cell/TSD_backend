@@ -1,0 +1,122 @@
+stages:
+  - lint
+  - deploy
+  
+lint:
+  stage: lint
+  image: python:3.8.20-slim
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends build-essential gcc libpcre3-dev libssl-dev zlib1g-dev libjpeg-dev libpng-dev libfreetype6-dev
+    - python -m pip install -U pip setuptools wheel
+    - python3 -m pip install -r requirements.txt
+  script:
+    - cd "$CI_PROJECT_DIR"
+    - make lint
+  artifacts:
+    when: on_failure
+    paths:
+      - .ruff_cache
+      - ruff_output.txt
+  allow_failure: true
+  tags:
+    - doc
+
+deploy-dev-dj4:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.dev-dj4.yml -e "ansible_ssh_user=$DEV_SSH_USER ansible_ssh_pass=$DEV_SSH_PWD ansible_sudo_pass=$DEV_SSH_PWD"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+deploy-prod-dj4-hypermarkets:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.hypermarkets.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_become_pass=$PROD_SSH_PWD" --forks=10
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+
+deploy-prod-dj4-discounters:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.discounters.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_become_pass=$PROD_SSH_PWD" --forks=10
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+deploy-prod-dj4-supermarkets:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.supermarkets.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_become_pass=$PROD_SSH_PWD" --forks=10
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+deploy-prod-dj4-minimarkets:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.minimarkets.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_become_pass=$PROD_SSH_PWD" --forks=10
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+deploy-prod-dj4-rc:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.rc.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_become_pass=$PROD_SSH_PWD" --forks=10
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+deploy-prod-dj4-pricehit:
+  stage: deploy
+  variables:
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.pricehit.yml -e "ansible_ssh_user=$PROD_SSH_USER ansible_ssh_pass=$PROD_SSH_PWD ansible_become_pass=$PROD_SSH_PWD" --forks=10
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+
+deploy-prod-dj4-test-contre:
+  stage: deploy
+  variables:
+    ANSIBLE_CONFIG: "./ansible.cfg"
+    GIT_STRATEGY: clone
+  script:
+    - ansible-playbook -i .playbooks/inventory.yml .playbooks/deploy.prod-dj4.test-contre.yml -u $PROD_SSH_USER
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master-dj4"'
+      when: on_success
+  needs:
+    - lint
+

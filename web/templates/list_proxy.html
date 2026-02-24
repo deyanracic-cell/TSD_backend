@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Таблица прокси-карт сотрудников</title>
+     <style type="text/css">
+       TABLE {
+           text-align: center;
+           width: 95vw;
+           border-collapse: collapse;
+       }
+       TD{
+           padding: 2px;
+           border: 1px solid black;
+           font-size: 14px;
+       }
+       TH {
+           padding: 5px;
+           border: 1px solid black;
+           font-size: 20px;
+           font-weight: 800;
+       }
+       
+        DIV {
+            text-align: center
+        }
+
+       .blog {
+        text-align: right;
+        margin-right: 44%;
+        }
+
+
+
+  </style>
+</head>
+<body>
+<h1 style="text-align: center;">Таблица прокси-карт сотрудников</h1>
+<p align="center">Введите фамилию или прокси</p>
+<form class="blog" action="/api/skud/search-result" method="GET" content='text/html; charset=UTF-8'>
+{#      {% csrf_token %}#}
+      {{ form.as_p }}
+        <button class="button" type="submit">Поиск</button>
+    </form>
+<div>
+    <style>
+        .pagination {
+            margin: 0 auto;
+        }
+        .pagination a{
+            display: inline-block;
+            font-size: 20px;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .all_pages a{
+            font-size: 16px;
+            padding: 5px;
+        }
+        .select_page {
+            border: solid 2px royalblue;
+            border-radius: 6px;
+        }
+    </style>
+    <div class="pagination">
+        {% if prev_page  %}
+            <a href="?page={{ prev_page }}">← Назад</a>
+        {% endif %}
+        {% if next_page <= count_pages %}
+            <a href="?page={{ next_page }}">Следующая страница →</a>
+        {% endif %}
+
+        <div class="all_pages">
+            {% for i in iter_count_pages %}
+                <a class="{% if i < next_page  and i > prev_page %}select_page{% endif %}" href="?page={{ i }}">{{ i }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <table>
+        <tr>
+            <th>
+                Имя
+            </th>
+            <th>
+                Фамилия
+            </th>
+            <th>
+                Отчество
+            </th>
+            <th>
+                Номер карты
+            </th>
+        </tr>
+        {% for item in data %}
+            <tr>
+                <td>
+                    {{ item.FirstName }}
+                </td>
+                <td>
+                    {{ item.SecondName }}
+                </td>
+                <td>
+                    {{ item.ThirdName }}
+                </td>
+                <td>
+                    {{ item.Card16 }}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+    <div class="pagination">
+        {% if prev_page  %}
+            <a href="?page={{ prev_page }}">← Назад</a>
+        {% endif %}
+        {% if next_page <= count_pages %}
+            <a href="?page={{ next_page }}">Следующая страница →</a>
+        {% endif %}
+
+        <div class="all_pages">
+            {% for i in iter_count_pages %}
+                <a class="{% if i < next_page  and i > prev_page %}select_page{% endif %}" href="?page={{ i }}">{{ i }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</body>
+</html>

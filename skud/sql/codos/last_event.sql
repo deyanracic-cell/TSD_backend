@@ -1,0 +1,10 @@
+SELECT
+  NUM_KD as LogCard,
+  MAX(DTNOW) as TimeEntry
+FROM [dbo].[LOGTAB]
+WHERE NUM_KD IS NOT NULL
+  AND DTNOW BETWEEN {date_from} AND {date_to}
+  AND EV_N in (7, 8, 9, 10)
+  AND NUM_KD IN ({cards})
+  AND NUM_KD IS NOT NULL
+GROUP BY NUM_KD
